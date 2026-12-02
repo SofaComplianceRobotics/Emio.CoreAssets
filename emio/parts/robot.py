@@ -53,7 +53,6 @@ class EmioGUI(Sofa.Core.Controller):
         Sofa.Core.Controller.__init__(self)
         self.name = "EmioGUI"
         root = emio.getRoot()
-        self.guiActuators = [0, 0, 0, 0]
 
         MyGui.setInverseProblemSolver(solver=root.ConstraintSolver)
         MyGui.addTCP(label="TCP", 

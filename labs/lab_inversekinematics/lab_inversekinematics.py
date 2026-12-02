@@ -24,9 +24,12 @@ class LabGUIExerciseDirect(Sofa.Core.Controller):
         self.emio = emio
 
         # Move Tab
-        MyGui.MoveWindow.setActuators([motor.JointActuator.value for motor in emio.motors], [0, 0, 0, 0],
-                                      "displacement")
-        MyGui.MoveWindow.setActuatorsLimits(-pi, pi)
+        for i in range(len(emio.motors)):
+            MyGui.MyRobotWindow.Settings.addData(label="M"+str(i), 
+                                                data=emio.motors[i].JointActuator.value, 
+                                                group="Actuators",
+                                                min=-pi, 
+                                                max=pi)
 
     def onAnimateBeginEvent(self, e):
         for leg in self.emio.legs:
@@ -46,17 +49,23 @@ class LabGUIExerciseIK(Sofa.Core.Controller):
         self.name = "LabGUIExerciseIK"
         self.root = root
 
-        MyGui.setIPController(root.Modelling.Target, emio.effector, root.ConstraintSolver)
+        MyGui.setInverseProblemSolver(solver=root.ConstraintSolver)
 
-        # Move Tab
-        MyGui.MoveWindow.setTCPLimits(-40, 40,
-                                      emio.motors[0].JointActuator.minAngle.value,
-                                      emio.motors[0].JointActuator.maxAngle.value)
-        MyGui.MoveWindow.setActuatorsDescription("Motors Position (rad)")
-        MyGui.MoveWindow.setActuators([motor.JointActuator.angle for motor in emio.motors],
-                                      [0, 1, 2, 3], "displacement")
-        MyGui.MoveWindow.setActuatorsLimits(emio.motors[0].JointActuator.minAngle.value,
-                                            emio.motors[0].JointActuator.maxAngle.value)
+        MyGui.clearTCPs()
+        MyGui.addTCP(label="TCP", 
+                     constraint=emio.effector.EffectorCoord, 
+                     min=-40, max=40,
+                     group="", help="",
+                     minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                     maxRotation=emio.motors[0].JointActuator.maxAngle.value)
+
+        MyGui.clearActuators()
+        for i in range(len(emio.motors)):
+            MyGui.addActuator(label="M"+str(i), 
+                              constraint=emio.motors[i].JointActuator, 
+                              min=emio.motors[i].JointActuator.minAngle.value, 
+                              max=emio.motors[i].JointActuator.maxAngle.value)
+            
 
 
 class LabGUICamera(Sofa.Core.Controller):
@@ -68,10 +77,12 @@ class LabGUICamera(Sofa.Core.Controller):
         self.markers = markers
 
         # My Robot Tab
-        MyGui.MyRobotWindow.addInformation("Error marker", markers.error)
+        MyGui.MyRobotWindow.Information.addData(label="Error marker", 
+                                                data=markers.error)
 
         # My Plotting Tab
-        MyGui.PlottingWindow.addData("marker tracker error", self.markers.error)
+        MyGui.PlottingWindow.addData(label="marker tracker error", 
+                                     data=self.markers.error)
 
         self.markersInitDone = False
 
@@ -212,15 +223,16 @@ def createScene(rootnode):
         rootnode.removeObject(rootnode.ConstraintSolver)
         rootnode.addObject(MyQPInverseProblemSolver(emio, sensor, effectorTarget, effector, myQP.getTorques))
         # Inverse components and GUI elements
-        emio.addInverseComponentAndGUI(targetMechaLink=effector.getMechanicalState().position.linkpath, withGUI=False) 
+        emio.addInverseComponentAndGUI(targetMechaLink=effectorTarget.getMechanicalState().position.linkpath) 
         # We set the target to follow the position of the effector to let the student implement this part
         rootnode.addObject(LabGUIExerciseIK(rootnode, emio))  # Set up customized GUI for exercise 2
         if args.connection:
             rootnode.addObject(LabGUICamera(markers, rootnode))  # Set up customized GUI for trackers
+        # For exercise 2, we set the target to follow the position of the effector to let the student implement this part
+        emio.effector.EffectorCoord.effectorGoal = effector.getMechanicalState().position.linkpath
     elif exercise3:
         # Inverse components and GUI elements
-        emio.addInverseComponentAndGUI(targetMechaLink=effectorTarget.getMechanicalState().position.linkpath, 
-                                       orientationWeight=0, withGUI=True)
+        emio.addInverseComponentAndGUI(targetMechaLink=effectorTarget.getMechanicalState().position.linkpath)
         rootnode.addObject(LabGUIExerciseIK(rootnode, emio))  # Set up customized GUI for exercise 3
         if args.connection:
             rootnode.addObject(LabGUICamera(markers, rootnode))  # Set up customized GUI for trackers

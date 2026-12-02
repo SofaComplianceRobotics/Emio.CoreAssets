@@ -59,11 +59,11 @@ class MyController(Sofa.Core.Controller):
         for i in range(n):
             datafield = self.addData(name=params[i][3], type="float", value=params[i][0])
             self.paramsData.append(datafield)
-            MyGui.MyRobotWindow.addSettingInGroup(params[i][3],
-                                                  datafield,
-                                                  params[i][1],
-                                                  params[i][2],
-                                                  "Controller Parameters")
+            MyGui.MyRobotWindow.Settings.addData(label=params[i][3],
+                                                 data=datafield,
+                                                 min=params[i][1],
+                                                 max=params[i][2],
+                                                 group="Controller Parameters")
 
     def __init__(self, qptarget, effector, dt, assembly, usertarget, sensor, *args, **kwargs):
         # These are needed (and the normal way to override from a python class)
@@ -93,14 +93,14 @@ class MyController(Sofa.Core.Controller):
         self.addData(name="stateY", type="float", value=0)
         self.addData(name="stateZ", type="float", value=0)
 
-        MyGui.PlottingWindow.addData("error", self.error)
-        MyGui.PlottingWindow.addData("errorX", self.errorX)
-        MyGui.PlottingWindow.addData("errorY", self.errorY)
-        MyGui.PlottingWindow.addData("errorZ", self.errorZ)
+        MyGui.PlottingWindow.addData(label="error", data=self.error, type="float", subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorX", data=self.errorX, type="float", subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorY", data=self.errorY, type="float", subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorZ", data=self.errorZ, type="float", subplotIndex=0)
 
-        MyGui.PlottingWindow.addData("stateX", self.stateX)
-        MyGui.PlottingWindow.addData("stateY", self.stateY)
-        MyGui.PlottingWindow.addData("stateZ", self.stateZ)
+        MyGui.PlottingWindow.addData(label="stateX", data=self.stateX, type="float", subplotIndex=1)
+        MyGui.PlottingWindow.addData(label="stateY", data=self.stateY, type="float", subplotIndex=1)
+        MyGui.PlottingWindow.addData(label="stateZ", data=self.stateZ, type="float", subplotIndex=1)
 
     def onAnimateBeginEvent(self, _):  # called at each begin of animation step
         # gather the required datas
@@ -219,8 +219,10 @@ def createScene(rootnode):
                                 emio.AssemblyController, UserEffectorTarget, sensor))
 
     # Inverse components and GUI
-    emio.addInverseComponentAndGUI(emio.effector.getMechanicalState().position.linkpath, withGUI=True)
-    MyGui.setIPController(UserEffectorTarget, emio.effector, rootnode.ConstraintSolver)
+    emio.addInverseComponentAndGUI(UserEffectorTarget.getMechanicalState().position.linkpath, withGUI=True)
+
+    # Once the GUI has been initialized, reset the effector goal to the current position of the effector, for this lab
+    emio.effector.EffectorCoord.effectorGoal = emio.effector.getMechanicalState().position.linkpath
 
     # Components for the connection to the real robot 
     if args.connection:

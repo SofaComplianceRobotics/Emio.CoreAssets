@@ -25,8 +25,8 @@ class LabGUI(Sofa.Core.Controller):
 
         # My Robot Tab
         group = "Error Markers (mm)"
-        MyGui.MyRobotWindow.addInformationInGroup("Marker 1", markers.error1, group)
-        MyGui.MyRobotWindow.addInformationInGroup("Marker 2", markers.error2, group)
+        MyGui.MyRobotWindow.Information.addData(label="Marker 1", data=markers.error1, group=group)
+        MyGui.MyRobotWindow.Information.addData(label="Marker 2", data=markers.error2, group=group)
 
         self.markersInitDone = False
 

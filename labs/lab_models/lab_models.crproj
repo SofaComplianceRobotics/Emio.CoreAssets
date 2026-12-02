@@ -2,6 +2,8 @@
 cameraButtonsCollapsed = false
 orientationGizmoEnabled = true
 dockId = 5
+drivingWindow = 1
+guiData = 0
 
 
 [Window.Live Control.Input/Output]
@@ -18,14 +20,17 @@ open = true
 
 [Window.My Robot]
 dockId = 4
+guiData = 0
 
 
 [Window.Live Control.Move]
-open = true
+open = false
 
 
 [Window.Move]
 dockId = 3
+localFrame = false
+guiData = 0
 
 
 [Window.Live Control.Plotting]
@@ -34,6 +39,7 @@ open = false
 
 [Window.Plotting]
 dockId = 6
+guiData = 0
 
 
 [Window.Live Control.Viewport]
@@ -46,6 +52,7 @@ open = false
 
 [Window.Scene Graph]
 dockId = 3
+guiData = 0
 
 
 [Window.Live Control.Components]
@@ -58,6 +65,7 @@ open = false
 
 [Window.Log]
 dockId = 6
+guiData = 0
 
 
 [Window.Live Control.Profiler]
@@ -66,6 +74,153 @@ open = false
 
 [Window.Profiler]
 dockId = 6
+guiData = 0
+
 
 [Workbench]
 type = 4
+
+
+[Window.Input/Output]
+guiData = 0
+
+
+[Window.Program]
+guiData = 0
+
+
+[Window.Components]
+guiData = 0
+
+
+[Window.Dashboard]
+guiData = 0
+
+
+[Window.Plugins Manager]
+guiData = 0
+
+
+[Window.Mouse Manager]
+guiData = 0
+
+
+[Window.Record Video]
+guiData = 0
+
+
+[Window.2Live Control]
+width = 1099.000000
+height = 1720.000000
+
+
+[Window.4Live Control]
+width = 1099.000000
+height = 1720.000000
+
+
+[Window.3Live Control]
+width = 1099.000000
+height = 410.000000
+
+
+[Window.6Live Control]
+width = 2335.000000
+height = 611.000000
+
+
+[Window.5Live Control]
+width = 2310.000000
+height = 1720.000000
+
+
+[Window.Scene Editor.Input/Output]
+open = false
+
+
+[Window.Simulation Mode.Input/Output]
+open = false
+
+
+[Window.Scene Editor.Program]
+open = false
+
+
+[Window.Simulation Mode.Program]
+open = false
+
+
+[Window.Scene Editor.My Robot]
+open = false
+
+
+[Window.Simulation Mode.My Robot]
+open = false
+
+
+[Window.Scene Editor.Move]
+open = false
+
+
+[Window.Simulation Mode.Move]
+open = false
+
+
+[Window.Scene Editor.Plotting]
+open = false
+
+
+[Window.Simulation Mode.Plotting]
+open = false
+
+
+[Window.Scene Editor.Viewport]
+open = true
+
+
+[Window.Simulation Mode.Viewport]
+open = true
+
+
+[Window.Scene Editor.Scene Graph]
+open = true
+
+
+[Window.Simulation Mode.Scene Graph]
+open = true
+
+
+[Window.Scene Editor.Components]
+open = true
+
+
+[Window.Simulation Mode.Components]
+open = false
+
+
+[Window.Scene Editor.Log]
+open = true
+
+
+[Window.Simulation Mode.Log]
+open = true
+
+
+[Window.Scene Editor.Profiler]
+open = false
+
+
+[Window.Simulation Mode.Profiler]
+open = true
+
+
+[Window.Scene Editor.Dashboard]
+open = false
+
+
+[Window.Simulation Mode.Dashboard]
+open = false
+
+
+[Window.Live Control.Dashboard]
+open = false
