@@ -28,29 +28,11 @@ jobs:
         with:
           path: ${{ env.WORKSPACE_SRC_PATH }}
 
-      - name: Download SOFA 
+      - name: Download SOFA and plugins
+        uses: SofaComplianceRobotics/sofarobotics-download@v3
         id: sofa-download
-        shell: bash
-        run: |
-          mkdir -p "${{ runner.temp }}/sofa_tmp/zip" "${{ runner.temp }}/sofa_tmp/binaries" "$SOFA_ROOT"
-          urlPrefix="https://github.com/SofaComplianceRobotics/SofaRobotics.CI/releases/download/release-main"
-          urlSuffix="SOFA-Robotics-main-unstable_Linux.zip"
-          if [[ "$RUNNER_OS" == "macOS" ]]; then
-            urlSuffix="SOFA-Robotics-main-unstable_MacOS.zip"
-          elif [[ "$RUNNER_OS" == "Windows" ]]; then
-            urlSuffix="SOFA-Robotics-main-unstable_Win64.zip"
-          fi
-          url="$urlPrefix/$urlSuffix"
-          echo "Getting SOFA from $url"
-          curl --http1.0 --output "${{ runner.temp }}/sofa_tmp/zip/${{ runner.os }}.zip" -L $url
-          unzip -qq "${{ runner.temp }}"/sofa_tmp/zip/${{ runner.os }}.zip -d "${{ runner.temp }}/sofa_tmp/binaries"
-          $SUDO mv "${{ runner.temp }}"/sofa_tmp/binaries/SOFA-*/* "$SOFA_ROOT"
-
-          if [[ "$RUNNER_OS" == "Windows" ]]; then
-              echo "PYTHON_BIN_DIR=$SOFA_ROOT/bin/python" | tee -a $GITHUB_ENV
-          else
-              echo "PYTHON_BIN_DIR=$SOFA_ROOT/bin/python/bin" | tee -a $GITHUB_ENV
-          fi
+        with:
+          sofa_root: $SOFA_ROOT
 
       - name: Additional Install 
         shell: bash
@@ -62,13 +44,18 @@ jobs:
                 brew install glfw
                 brew install tinyxml2
             fi
-            
-      - name: Install python dependencies
+
+      - name: Install Python requirements
         shell: bash
         run: |
-            $PYTHON_BIN_DIR/python -m pip install --only-binary :all: -r requirements.txt
-            $PYTHON_BIN_DIR/python -m pip install pytest
-
+            if [[ "$RUNNER_OS" == "Windows" ]]; then
+              $SUDO "${{ steps.sofa-download.outputs.python_bin_dir }}/python.exe" -m pip install --only-binary :all: -r requirements.txt
+              $SUDO "${{ steps.sofa-download.outputs.python_bin_dir }}/python.exe" -m pip install pytest
+            else
+              $SUDO ${{ steps.sofa-download.outputs.python_bin_dir }}/python3 -m pip install --only-binary :all: -r requirements.txt
+              $SUDO ${{ steps.sofa-download.outputs.python_bin_dir }}/python3 -m pip install pytest
+            fi
+          
       - name: Set env vars
         shell: bash
         env:
@@ -107,7 +94,11 @@ jobs:
         shell: bash
         run: |          
           cd  ${GITHUB_WORKSPACE}
-          $PYTHON_BIN_DIR/python -m pytest tests/
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            "${{ steps.sofa-download.outputs.python_bin_dir }}/python.exe" -m pytest tests/
+          else
+            ${{ steps.sofa-download.outputs.python_bin_dir }}/python3 -m pytest tests/
+          fi
 
           
 
