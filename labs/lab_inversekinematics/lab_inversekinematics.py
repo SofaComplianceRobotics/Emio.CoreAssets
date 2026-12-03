@@ -51,13 +51,13 @@ class LabGUIExerciseIK(Sofa.Core.Controller):
 
         MyGui.setInverseProblemSolver(solver=root.ConstraintSolver)
 
-        MyGui.clearTCPs()
-        MyGui.addTCP(label="TCP", 
-                     constraint=emio.effector.EffectorCoord, 
-                     min=-40, max=40,
-                     group="", help="",
-                     minRotation=emio.motors[0].JointActuator.minAngle.value, 
-                     maxRotation=emio.motors[0].JointActuator.maxAngle.value)
+        MyGui.clearTCPTargets()
+        MyGui.addTCPTarget(label="TCP Target", 
+                            constraint=emio.effector.EffectorCoord, 
+                            min=-40, max=40,
+                            group="", help="",
+                            minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                            maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
         MyGui.clearActuators()
         for i in range(len(emio.motors)):

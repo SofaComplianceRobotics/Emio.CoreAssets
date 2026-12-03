@@ -146,13 +146,13 @@ def createScene(rootnode):
     # Add inverse components and GUI
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath, barycentric=DEFORMABLE)
     
-    MyGui.clearTCPs()
-    MyGui.addTCP(label="TCP", 
-                constraint=emio.effector.EffectorCoord, 
-                min=-100, max=100,
-                group="", help="",
-                minRotation=emio.motors[0].JointActuator.minAngle.value, 
-                maxRotation=emio.motors[0].JointActuator.maxAngle.value)
+    MyGui.clearTCPTargets()
+    MyGui.addTCPTarget(label="TCP Target", 
+                        constraint=emio.effector.EffectorCoord, 
+                        min=-100, max=100,
+                        group="", help="",
+                        minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                        maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
     if GRIPPER and DEFORMABLE:
         # GUI slider for the gripper opening

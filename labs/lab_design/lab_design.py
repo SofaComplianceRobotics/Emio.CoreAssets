@@ -94,11 +94,11 @@ def createScene(rootnode):
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath,
                                    barycentric=(args.centerPartType != "rigid"))
     
-    MyGui.clearTCPs()
-    MyGui.addTCP(label="TCP", 
-                 constraint=emio.effector.EffectorCoord, 
-                 min=-100, max=100, 
-                 minRotation=emio.motors[0].JointActuator.minAngle.value, maxRotation=emio.motors[0].JointActuator.maxAngle.value)
+    MyGui.clearTCPTargets()
+    MyGui.addTCPTarget(label="TCP Target", 
+                        constraint=emio.effector.EffectorCoord, 
+                        min=-100, max=100, 
+                        minRotation=emio.motors[0].JointActuator.minAngle.value, maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
     rootnode.addObject(LabGUI(emio, args.centerPartType))
 
