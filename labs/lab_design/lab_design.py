@@ -27,7 +27,7 @@ class LabGUI(Sofa.Core.Controller):
             self.effector = emio.centerpart.Effector.getMechanicalState()
         self.error = self.root.addData(name="error", type="double", value=0)
 
-        MyGui.PlottingWindow.addData(" effector error (mm)", self.error)
+        MyGui.PlottingWindow.addData(label="effector error (mm)", data=self.error)
 
     def onAnimateBeginEvent(self, e):
 
@@ -78,7 +78,7 @@ def createScene(rootnode):
     emio.attachCenterPartToLegs()
     emio.addObject(AssemblyController(emio))
 
-    # Effector
+    # Effector 
     emio.effector.addObject("MechanicalObject", template="Rigid3", position=[0, 0, 0, 0, 0, 0, 1] * 4)
     emio.effector.addObject("RigidMapping", rigidIndexPerPoint=[0, 1, 2, 3] if args.centerPartType != "rigid" else [0, 0, 0, 0])
 
@@ -93,21 +93,26 @@ def createScene(rootnode):
     # Inverse components and GUI elements
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath,
                                    barycentric=(args.centerPartType != "rigid"))
-    if args.centerPartType != "rigid":
-        TCP = modelling.addChild("TCP")
-        TCP.addObject("MechanicalObject", template="Rigid3", position=emio.effector.EffectorCoord.barycenter.linkpath)
-        MyGui.setIPController(rootnode.Modelling.Target, TCP, rootnode.ConstraintSolver)
-
+    
+    MyGui.clearTCPTargets()
+    MyGui.addTCPTarget(label="TCP Target", 
+                        constraint=emio.effector.EffectorCoord, 
+                        min=-100, max=100, 
+                        minRotation=emio.motors[0].JointActuator.minAngle.value, maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
     rootnode.addObject(LabGUI(emio, args.centerPartType))
 
-    MyGui.ProgramWindow.importProgram(os.path.dirname(__file__)+"/mypickandplace.crprog")
-    MyGui.MoveWindow.setTCPLimits(-100, 100,
-                                  emio.motors[0].JointActuator.minAngle.value,
-                                  emio.motors[0].JointActuator.maxAngle.value)
+    MyGui.ProgramWindow.setProgramFilename(os.path.dirname(__file__)+"/mypickandplace.crprog")
     if args.centerPartType == "deformable":
-        MyGui.MoveWindow.addAccessory("Gripper's opening (mm)", emio.centerpart.part.Effector.Distance.DistanceMapping.restLengths, 5, 70)
-        MyGui.ProgramWindow.addGripper(emio.centerpart.part.Effector.Distance.DistanceMapping.restLengths, 5, 70)
+        minOpening = 5
+        maxOpening = 70
+        distanceData = emio.centerpart.part.Effector.Distance.DistanceMapping.restLengths
+        MyGui.addAccessoryFeature(accessoryLabel="Gripper", 
+                                  featureLabel="Opening (mm)", 
+                                  data=distanceData, 
+                                  min=minOpening, max=maxOpening)
+        MyGui.ProgramWindow.addGripper(data=distanceData, 
+                                       minClosingDistance=minOpening, maxClosingDistance=maxOpening)
 
     # Components for the connection to the real robot 
     if args.connection:

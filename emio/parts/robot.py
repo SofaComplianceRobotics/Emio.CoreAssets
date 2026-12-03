@@ -53,15 +53,14 @@ class EmioGUI(Sofa.Core.Controller):
         Sofa.Core.Controller.__init__(self)
         self.name = "EmioGUI"
         root = emio.getRoot()
-        self.guiActuators = [0, 0, 0, 0]
 
         MyGui.setInverseProblemSolver(solver=root.ConstraintSolver)
-        MyGui.addTCP(label="TCP", 
-                     constraint=emio.effector.EffectorCoord, 
-                     min=-40, max=40,
-                     group="", help="",
-                     minRotation=emio.motors[0].JointActuator.minAngle.value, 
-                     maxRotation=emio.motors[0].JointActuator.maxAngle.value)
+        MyGui.addTCPTarget(label="TCP Target", 
+                           constraint=emio.effector.EffectorCoord, 
+                           min=-40, max=40,
+                           group="", help="",
+                           minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                           maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
         for i in range(len(emio.motors)):
             MyGui.addActuator(label="M"+str(i), 

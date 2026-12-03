@@ -176,7 +176,7 @@ class Gripper(CenterPart):
         distance.addObject("PositionEffector", template="Vec1", indices=[0], effectorGoal=[0])
         distance.addObject("DistanceMapping",
                            mapForces=False,
-                           topology=self.effector.MeshTopology.linkpath, restLengths=[35])
+                           topology=self.effector.MeshTopology.linkpath, restLengths=[50])
 
     def addCollision(self, group=""):
         collision = None
