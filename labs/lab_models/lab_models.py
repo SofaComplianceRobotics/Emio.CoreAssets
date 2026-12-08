@@ -24,24 +24,22 @@ class LabGUI(Sofa.Core.Controller):
         self.leg = leg
         self.markers = markers
 
-        # Move Tab
-        MyGui.MoveWindow.setActuators([motor.JointConstraint.value], [0], "displacement")
-        MyGui.MoveWindow.setActuatorsLimits(-pi, pi)
-
         # My Robot Tab
+        MyGui.MyRobotWindow.Settings.addData(label="M0", data=motor.JointConstraint.value, group="Actuators", min=-pi, max=pi)
+
         group = "Error Markers (mm)"
-        MyGui.MyRobotWindow.addInformationInGroup("Marker 1", markers.error1, group)
-        MyGui.MyRobotWindow.addInformationInGroup("Marker 2", markers.error2, group)
+        MyGui.MyRobotWindow.Information.addData(label="Marker 1", data=markers.error1, group=group)
+        MyGui.MyRobotWindow.Information.addData(label="Marker 2", data=markers.error2, group=group)
 
 
         group = "Mechanical Parameters"
-        MyGui.MyRobotWindow.addSettingInGroup("Leg Young modulus", leg.youngModulus, 5e3, 1e5, group)
-        MyGui.MyRobotWindow.addSettingInGroup("Leg Poisson ratio", leg.poissonRatio, 0.01, 0.49, group)
+        MyGui.MyRobotWindow.Settings.addData(label="Leg Young modulus", data=leg.youngModulus, min=5e3, max=1e5, group=group)
+        MyGui.MyRobotWindow.Settings.addData(label="Leg Poisson ratio", data=leg.poissonRatio, min=0.01, max=0.49, group=group)
 
         if "tetra" not in model:
             group = "Geometric Parameters (mm)"
-            MyGui.MyRobotWindow.addSettingInGroup("Thickness", leg.thickness, 1, 20, group)
-            MyGui.MyRobotWindow.addSettingInGroup("Width", leg.width, 1, 20, group)
+            MyGui.MyRobotWindow.Settings.addData(label="Thickness", data=leg.thickness, min=1, max=20, group=group)
+            MyGui.MyRobotWindow.Settings.addData(label="Width", data=leg.width, min=1, max=20, group=group)
 
         self.markersInitDone = False
 

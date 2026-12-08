@@ -55,15 +55,19 @@ def createScene(rootnode):
 
     # Add inverse components and GUI
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath, barycentric=True)
-    TCP = modelling.addChild("TCP")
-    TCP.addObject("MechanicalObject", template="Rigid3", position=emio.effector.EffectorCoord.barycenter.linkpath)
-    MyGui.setIPController(rootnode.Modelling.Target, TCP, rootnode.ConstraintSolver)
 
     # GUI slider for the gripper opening
-    MyGui.MoveWindow.addAccessory("Gripper's opening (mm)", emio.centerpart.Effector.Distance.DistanceMapping.restLengths, 5, 70)
-    MyGui.ProgramWindow.addGripper(emio.centerpart.Effector.Distance.DistanceMapping.restLengths, 5, 70)
-    MyGui.ProgramWindow.importProgram(os.path.dirname(__file__)+"/mypickandplace.crprog")
-    MyGui.IOWindow.addSubscribableData("/Gripper", emio.centerpart.Effector.Distance.DistanceMapping.restLengths)
+    minOpening = 5
+    maxOpening = 70
+    distanceData = emio.centerpart.Effector.Distance.DistanceMapping.restLengths
+    MyGui.addAccessoryFeature(accessoryLabel="Gripper", 
+                              featureLabel="Opening (mm)", 
+                              data=distanceData, 
+                              min=minOpening, max=maxOpening)
+    MyGui.ProgramWindow.addGripper(data=distanceData, 
+                                    minClosingDistance=minOpening, maxClosingDistance=maxOpening)
+
+    MyGui.ProgramWindow.setProgramFilename(os.path.dirname(__file__)+"/mypickandplace.crprog")
 
     # Components for the connection to the real robot 
     if args.connection:

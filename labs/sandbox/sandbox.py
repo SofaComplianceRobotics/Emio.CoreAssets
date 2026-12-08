@@ -145,21 +145,28 @@ def createScene(rootnode):
 
     # Add inverse components and GUI
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath, barycentric=DEFORMABLE)
-    MyGui.MoveWindow.setTCPLimits(-100, 100,
-                                emio.motors[0].JointActuator.minAngle.value,
-                                emio.motors[0].JointActuator.maxAngle.value)
-
-    if DEFORMABLE:
-        TCP = modelling.addChild("TCP")
-        TCP.addObject("MechanicalObject", template="Rigid3", position=emio.effector.EffectorCoord.barycenter.linkpath)
-        MyGui.setIPController(rootnode.Modelling.Target, TCP, rootnode.ConstraintSolver)
+    
+    MyGui.clearTCPTargets()
+    MyGui.addTCPTarget(label="TCP Target", 
+                        constraint=emio.effector.EffectorCoord, 
+                        min=-100, max=100,
+                        group="", help="",
+                        minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                        maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
     if GRIPPER and DEFORMABLE:
         # GUI slider for the gripper opening
-        MyGui.MoveWindow.addAccessory("Gripper's opening (mm)", emio.centerpart.effector.Distance.DistanceMapping.restLengths, 8, 70)
-        MyGui.ProgramWindow.addGripper(emio.centerpart.effector.Distance.DistanceMapping.restLengths, 8, 70)
-        MyGui.IOWindow.addSubscribableData("/Gripper", emio.centerpart.effector.Distance.DistanceMapping.restLengths)
-    MyGui.ProgramWindow.importProgram(os.path.dirname(__file__)+"/mypickandplace.crprog")
+        minOpening = 8
+        maxOpening = 70
+        distanceData = emio.centerpart.effector.Distance.DistanceMapping.restLengths
+        MyGui.addAccessoryFeature(accessoryLabel="Gripper", 
+                                  featureLabel="Opening (mm)", 
+                                  data=distanceData, 
+                                  min=minOpening, max=maxOpening)
+        MyGui.ProgramWindow.addGripper(data=distanceData, 
+                                        minClosingDistance=minOpening, maxClosingDistance=maxOpening)
+
+    MyGui.ProgramWindow.setProgramFilename(os.path.dirname(__file__)+"/mypickandplace.crprog")
 
     # Components for the connection to the real robot 
     if args.connection:
