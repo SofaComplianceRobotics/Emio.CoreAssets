@@ -25,7 +25,7 @@ def connectRobot(emiomotors: EmioMotors, stopevent: threading.Event):
         emioConnected = emiomotors.is_connected
         if MyGui.getRobotConnectionToggle() and not emioConnected:
             try:
-                index = emiomotors.findAndOpen(device_name=MyGui.MyRobotWindow.getSelectedPort())
+                index = emiomotors.findAndOpen(device_name=MyGui.MyRobotWindow.Connection.getSelectedPort())
                 if index == -1:
                     Sofa.msg_error("MotorController", "Could not find or connect Emio robots. Please check the connection.")
                     MyGui.MyRobotWindow.Connection.updateAvailablePorts()
