@@ -165,6 +165,9 @@ def createScene(rootnode):
                                   min=minOpening, max=maxOpening)
         MyGui.ProgramWindow.addGripper(data=distanceData, 
                                         minClosingDistance=minOpening, maxClosingDistance=maxOpening)
+    else:
+        # In this case we have four actuators and only three effectors, the problem is not well posed so we increase the weight of the energy in the system
+        rootnode.ConstraintSolver.energyWeight = 0.05
 
     MyGui.ProgramWindow.setProgramFilename(os.path.dirname(__file__)+"/mypickandplace.crprog")
 
