@@ -343,8 +343,6 @@ class Emio(Sofa.Prefab):
                                     useDirections=[1, 1, 1, 1, 1, 1] if orientationWeight > 0. else [1, 1, 1, 0, 0, 0],
                                     weight=[positionWeight]*3 + [orientationWeight]*3,
                                     maxSpeed=1000,
-                                    limitShiftToTarget=True,
-                                    maxShiftToTarget=20,  # mm
                                     effectorGoal=targetMechaLink, name="EffectorCoord")
 
         if self._centerPartClass == Gripper:
