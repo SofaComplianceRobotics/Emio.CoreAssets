@@ -11,11 +11,6 @@ For that purpose, we propose you to follow an iterative and interactive design p
 to predict the system behavior and performances.
 :::
 
-:::highlight
-#icon("warning") **Warning:**
-This lab does NOT work on macOS due to an issue with the `gmsh` python module.
-:::
-
 :::: highlight 
 #icon("info") **Important:**
 
