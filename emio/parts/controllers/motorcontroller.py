@@ -99,7 +99,7 @@ class MotorController(Sofa.Core.Controller):
             angles = []
             for joint in self.jointActuators:
                 if joint is not None:
-                    angles.append(joint.value)
+                    angles.append(joint.value[0])
                 else:
                     angles.append(0)
             try:
