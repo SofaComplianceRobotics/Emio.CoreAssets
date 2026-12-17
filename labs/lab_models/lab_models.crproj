@@ -109,31 +109,6 @@ guiData = 0
 guiData = 0
 
 
-[Window.2Live Control]
-width = 1099.000000
-height = 1720.000000
-
-
-[Window.4Live Control]
-width = 1099.000000
-height = 1720.000000
-
-
-[Window.3Live Control]
-width = 1099.000000
-height = 410.000000
-
-
-[Window.6Live Control]
-width = 2335.000000
-height = 611.000000
-
-
-[Window.5Live Control]
-width = 2310.000000
-height = 1720.000000
-
-
 [Window.Scene Editor.Input/Output]
 open = false
 
