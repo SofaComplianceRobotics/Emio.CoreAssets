@@ -28,7 +28,7 @@ Click on the following button and try the command `import gmsh` in the python co
 #open-button(file="assets/labs/lab_design/data/meshes/legs/my-leg-cad.FCStd")
 
 ::: collapse Troubleshooting
-1. We encourage you to install [FreeCAD](https://www.freecad.org/downloads.php?) 1.0.1 or newer. 
+1. We encourage you to install [FreeCAD](https://www.freecad.org/downloads.php?) 1.0.1 or newer. On Ubuntu, we also encourage you to install FreeCAD from the App Center, as it is difficult to make an `.AppImage` the default application to open FreeCAD projects.  
 2. Add FreeCAD executable to your environment variable Path and set FreeCAD as the default application for files with extension `.FCStd`. This will allow the open buttons of this lab to launch FreeCAD.  
 3. Run the command `import gmsh` in the python console of FreeCAD (**View**>**Panels**>**Python Console**). If no import error shows, it confirms that the module is correctly installed and you can move on with the lab.
 4. If Gmsh is not integrated:
